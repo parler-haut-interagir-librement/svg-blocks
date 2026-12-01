@@ -1,8 +1,26 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/svg-blocks` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.1-alpha - 2026-12-01
+
+### Security
+
+- Requires `phil/latex-mathml` 0.1.1-alpha, which no longer accepts the vulnerable versions of its own dependencies;
+  earlier versions are no longer accepted.
+- `Signer` makes the HMAC of a drawing under a key that HKDF-SHA256 derives from the secret with the label
+  `Signer::KEY_USAGE` (`phil_svg_blocks.drawing_key`), no longer under the secret itself, and its keys start with
+  `v2.`: a digest made for another use of the application's secret never passes for a drawing's key. A drawing kept
+  with a `v1.` key is not trusted: its block is shown with its own rendering until the document is saved again or
+  drawn anew.
+
+### Changed
+
+- The development requirements ask for the latest minor of each dependency (`symfony/http-client-contracts` 3.8).
 
 ## 0.1.0-alpha - 2026-11-13
 
