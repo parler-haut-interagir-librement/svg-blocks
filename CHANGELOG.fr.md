@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ba52c4045845d4447ad1839b7dd49acb15625beb87805c93f8d16bb3f577031e -->
+<!-- phil-dev source-sha256=982cd1674486447546e034aad8644afc4fb7607f955d751786b03a57f71f8d81 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,24 @@ Tous les changements notables de `phil/svg-blocks` sont consignés dans ce fichi
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.3-alpha - 2026-12-16
 
-La prochaine version est la 0.1.1-alpha.
+### Modifié
+
+- Exige `phil/ujo` 0.2, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `phil/qr-code` 0.1.3-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
+
+## 0.1.2-alpha - 2026-12-08
+
+### Sécurité
+
+- Exige `phil/qr-code` 0.1.2-alpha, qui vérifie les adresses d'un contenu courriel avec `phil/email-address` ; les
+  versions antérieures ne sont plus acceptées.
+
+## 0.1.1-alpha - 2026-12-01
 
 ### Sécurité
 
@@ -20,8 +35,6 @@ La prochaine version est la 0.1.1-alpha.
   `v2.` : un condensé fait pour un autre usage du secret de l'application ne passe jamais pour la clé d'un dessin. Un
   dessin conservé avec une clé `v1.` n'est pas digne de confiance : son bloc est affiché avec son rendu propre jusqu'à
   ce que le document soit enregistré de nouveau ou dessiné de nouveau.
-- Exige `phil/qr-code` 0.1.2-alpha, qui vérifie les adresses d'un contenu courriel avec `phil/email-address` ; les
-  versions antérieures ne sont plus acceptées.
 
 ### Modifié
 
