@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=982cd1674486447546e034aad8644afc4fb7607f955d751786b03a57f71f8d81 -->
+<!-- phil-dev source-sha256=e5205a5190692db73c7d3c167507d46f093a6859866a105d27d94fd994f07630 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,13 @@
 Tous les changements notables de `phil/svg-blocks` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-22
+
+### Modifié
+
+- Exige `phil/svg-sanitizer` 0.2 et `phil/ujo` 0.3, les versions mineures publiées le 2026-12-18, et aucune plus
+  ancienne.
 
 ## 0.1.3-alpha - 2026-12-16
 
