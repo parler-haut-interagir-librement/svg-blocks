@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e5205a5190692db73c7d3c167507d46f093a6859866a105d27d94fd994f07630 -->
+<!-- phil-dev source-sha256=aef8c3f5e5597289cec12e63a182e5708498ae1f517a2bb4b974e736fcd8e43d -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,24 @@
 Tous les changements notables de `phil/svg-blocks` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.5-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/ujo` 0.4, la version mineure qu'ouvre sa branche principale, ainsi que 0.3.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- `Signer` fait le HMAC d'un dessin sur le type du bloc, sa source et le balisage, chacun précédé de sa longueur et non
+  plus séparés par des octets NUL, et ses clés commencent par `v3.` : une source qui contenait un octet NUL permettait à
+  la clé d'un dessin de valoir pour un balisage écrit par l'auteur du document, script compris, que les pages des
+  lecteurs exécutaient ensuite. Un dessin conservé avec une clé `v2.` n'est pas digne de confiance : son bloc est
+  affiché avec son rendu propre jusqu'à ce que le document soit enregistré ou dessiné de nouveau. Les
+  [notes de mise à niveau](UPGRADE.fr.md) donnent les étapes.
+- `BlockMarkup` ne dessine aucun bloc dont la source contient un caractère NUL : le bloc est listé dans `failures`, et
+  `preview()` lève `RenderingFailed`.
 
 ## 0.1.4-alpha - 2026-12-22
 
